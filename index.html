@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrithviTwin Bharat | AI Climate Digital Twin</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">PT</div>
+          <div>
+            <strong>PrithviTwin Bharat</strong>
+            <span>AI Climate Digital Twin</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-item active" data-view="command">Command Twin</button>
+          <button class="nav-item" data-view="scenario">Scenario Lab</button>
+          <button class="nav-item" data-view="agri">Agri Intel</button>
+          <button class="nav-item" data-view="water">Water Twin</button>
+          <button class="nav-item" data-view="urban">Urban Planner</button>
+          <button class="nav-item" data-view="disaster">Disaster Desk</button>
+        </nav>
+
+        <section class="role-panel">
+          <label for="roleSelect">Mission profile</label>
+          <select id="roleSelect">
+            <option>District Collector</option>
+            <option>Scientist</option>
+            <option>Farmer</option>
+            <option>NDMA</option>
+            <option>Urban Planner</option>
+            <option>Policy Maker</option>
+          </select>
+        </section>
+
+        <section class="health-card">
+          <span>National Twin Health</span>
+          <strong id="nationalHealth">78</strong>
+          <div class="health-bar"><i id="healthFill"></i></div>
+          <small>Updated from satellite, weather, hydrology, AQI, and land-use signals.</small>
+        </section>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Bharatiya Antariksh Hackathon 2026 Prototype</p>
+            <h1>India's living AI climate twin</h1>
+          </div>
+          <div class="top-actions">
+            <button id="runAgentBtn" class="secondary-btn">Run Climate Agent</button>
+            <button id="exportBtn" class="primary-btn">Generate District Plan</button>
+          </div>
+        </header>
+
+        <section class="mission-strip" aria-label="Key metrics">
+          <div><span>Forecast Horizon</span><strong id="horizonLabel">7 days</strong></div>
+          <div><span>High-risk Districts</span><strong id="riskCount">18</strong></div>
+          <div><span>Model Confidence</span><strong id="confidenceMetric">86%</strong></div>
+          <div><span>Satellite Evidence</span><strong>INSAT + Resourcesat</strong></div>
+        </section>
+
+        <section class="standout-strip" aria-label="What makes PrithviTwin different">
+          <div>
+            <span>What makes this stand out</span>
+            <strong>Decision twin, not dashboard</strong>
+            <p>It predicts, simulates, explains, and recommends district actions from fused satellite, weather, hydrology, AQI, forest, and climate-model signals.</p>
+          </div>
+          <div>
+            <span>Winning demo angle</span>
+            <strong>Every risk has evidence</strong>
+            <p>Each forecast is paired with confidence, top drivers, historical analogs, and satellite evidence cards a judge can inspect.</p>
+          </div>
+          <div>
+            <span>National scale story</span>
+            <strong>Built for ISRO data pipelines</strong>
+            <p>The prototype is structured to plug into Bhuvan, MOSDAC, NRSC, IMD, CWC, CPCB, FSI, and benchmark datasets.</p>
+          </div>
+        </section>
+
+        <section class="workspace">
+          <section class="map-stage">
+            <div class="map-toolbar">
+              <div class="segmented" id="layerPicker">
+                <button class="active" data-layer="flood">Flood</button>
+                <button data-layer="heat">Heat</button>
+                <button data-layer="drought">Drought</button>
+                <button data-layer="aqi">AQI</button>
+                <button data-layer="crop">Crop</button>
+                <button data-layer="water">Water</button>
+              </div>
+              <select id="horizonSelect">
+                <option>24 hours</option>
+                <option selected>7 days</option>
+                <option>30 days</option>
+                <option>6 months</option>
+                <option>1 year</option>
+                <option>2030</option>
+                <option>2050</option>
+              </select>
+            </div>
+
+            <div class="map-grid">
+              <div class="map-panel">
+                <canvas id="indiaCanvas" width="980" height="760" aria-label="Digital India climate twin map"></canvas>
+                <div class="map-badge">Projected India prototype: lon/lat markers, schematic borders</div>
+                <div class="map-legend">
+                  <span><i class="low"></i>Low</span>
+                  <span><i class="mid"></i>Watch</span>
+                  <span><i class="high"></i>Severe</span>
+                </div>
+              </div>
+
+              <aside class="insight-panel">
+                <div class="district-head">
+                  <span id="selectedState">Maharashtra</span>
+                  <strong id="selectedDistrict">Nagpur</strong>
+                </div>
+                <div class="risk-score">
+                  <span>Climate Risk Index</span>
+                  <strong id="riskScore">74</strong>
+                </div>
+                <div class="factor-list" id="factorList"></div>
+                <div class="evidence-card">
+                  <span>Satellite Evidence</span>
+                  <p id="evidenceText">Resourcesat NDVI anomaly and IMD rainfall deficit indicate vegetation stress in the last 21 days.</p>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="right-rail">
+            <article class="copilot">
+              <div class="section-title">
+                <span>Climate GPT</span>
+                <strong>AI Copilot</strong>
+              </div>
+              <div class="chat-log" id="chatLog">
+                <div class="assistant-msg">Ask about floods, crops, water, AQI, heat, or a 2030/2050 climate scenario.</div>
+              </div>
+              <form id="copilotForm">
+                <input id="copilotInput" type="text" value="What happens if rainfall decreases by 20% in Maharashtra?" />
+                <button type="submit">Ask</button>
+              </form>
+            </article>
+
+            <article class="timeline-card">
+              <div class="section-title">
+                <span>Digital Twin Timeline</span>
+                <strong id="timelineYear">Present</strong>
+              </div>
+              <input id="timeline" type="range" min="0" max="6" value="1" />
+              <div class="ticks">
+                <span>Past</span><span>Now</span><span>24h</span><span>7d</span><span>2030</span><span>2040</span><span>2050</span>
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <section class="views">
+          <article class="view active" id="command">
+            <div class="view-grid">
+              <div class="module">
+                <h2>AI Climate Twin Core</h2>
+                <p>Continuously assimilates satellite observations, IMD forecasts, CWC hydrology, CPCB AQI, FSI forest cover, and climate-model baselines into district-level risk intelligence.</p>
+                <div class="mini-metrics">
+                  <span>Assimilation: Ensemble Kalman prototype</span>
+                  <span>Fusion: raster + station + graph signals</span>
+                  <span>XAI: SHAP-style factor attribution</span>
+                </div>
+              </div>
+              <div class="module">
+                <h2>Autonomous Climate Agent</h2>
+                <p id="agentStatus">Standing by. It can detect anomalies, recalibrate confidence, and generate alerts for district action.</p>
+                <div class="agent-feed" id="agentFeed"></div>
+              </div>
+              <div class="module">
+                <h2>District Adaptation Strategy</h2>
+                <p id="districtPlan">Select a district on the twin map or generate a plan for Nagpur.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="view" id="scenario">
+            <div class="simulator">
+              <div class="slider-bank">
+                <label>Rainfall change <output id="rainOut">-20%</output><input id="rainfall" type="range" min="-50" max="50" value="-20" /></label>
+                <label>Temperature rise <output id="tempOut">+2.0C</output><input id="temperature" type="range" min="0" max="50" value="20" /></label>
+                <label>Urbanization <output id="urbanOut">+18%</output><input id="urbanization" type="range" min="0" max="60" value="18" /></label>
+                <label>Deforestation <output id="forestOut">+8%</output><input id="deforestation" type="range" min="0" max="40" value="8" /></label>
+                <label>Water usage <output id="waterUseOut">+25%</output><input id="waterUsage" type="range" min="-20" max="80" value="25" /></label>
+                <label>Reservoir releases <output id="releaseOut">+10%</output><input id="release" type="range" min="-40" max="60" value="10" /></label>
+              </div>
+              <div class="scenario-output">
+                <h2>Counterfactual Impact</h2>
+                <div id="scenarioCards" class="scenario-cards"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="view" id="agri">
+            <div class="view-grid">
+              <div class="module"><h2>Crop Recommendation</h2><p id="cropAdvice"></p></div>
+              <div class="module"><h2>Irrigation Plan</h2><p id="irrigationAdvice"></p></div>
+              <div class="module"><h2>Disease and Yield Risk</h2><p id="yieldAdvice"></p></div>
+            </div>
+          </article>
+
+          <article class="view" id="water">
+            <div class="view-grid">
+              <div class="module"><h2>Reservoir Intelligence</h2><p id="reservoirAdvice"></p></div>
+              <div class="module"><h2>Groundwater Watch</h2><p id="groundwaterAdvice"></p></div>
+              <div class="module"><h2>Optimized Release Strategy</h2><p id="releaseAdvice"></p></div>
+            </div>
+          </article>
+
+          <article class="view" id="urban">
+            <div class="view-grid">
+              <div class="module"><h2>Urban Heat Island</h2><p id="urbanAdvice"></p></div>
+              <div class="module"><h2>Cooling Corridors</h2><p>Prioritize green corridors along high-density road surfaces, lake edges, and transit corridors. Target wards with low canopy and high night-time temperature retention.</p></div>
+              <div class="module"><h2>Flood-Resistant Planning</h2><p>Protect low-lying transport nodes, restore drainage channels, and mark emergency road segments from satellite-derived imperviousness.</p></div>
+            </div>
+          </article>
+
+          <article class="view" id="disaster">
+            <div class="view-grid">
+              <div class="module"><h2>Early Warning</h2><p id="warningAdvice"></p></div>
+              <div class="module"><h2>Evacuation Priority</h2><p id="evacAdvice"></p></div>
+              <div class="module"><h2>Infrastructure Vulnerability</h2><p id="infraAdvice"></p></div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
